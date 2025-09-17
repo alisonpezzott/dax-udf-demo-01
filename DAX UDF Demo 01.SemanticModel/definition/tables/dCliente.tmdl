@@ -1,0 +1,34 @@
+table dCliente
+	lineageTag: 141a9989-f38b-40df-96f4-adf52ec2172f
+
+	column 'Cliente ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 18478d19-5e5b-4719-8ae5-530f5ad504ff
+		summarizeBy: none
+		sourceColumn: Cliente ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexo
+		dataType: string
+		lineageTag: 60f76283-d45e-4a0c-8c3f-55d0ab35b391
+		summarizeBy: none
+		sourceColumn: Sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCliente = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(Dados), true, null),
+				    Customer_Table = Source{[Item="dCliente",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Customer_Table,{{"Cliente ID", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

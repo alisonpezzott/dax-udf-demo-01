@@ -1,0 +1,70 @@
+table dLoja
+	lineageTag: 6fb2c19a-4206-4952-8976-e85f302cdf44
+
+	column 'Loja ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 54bfe2ed-869a-4433-91dd-6e2b3ea64fb1
+		summarizeBy: none
+		sourceColumn: Loja ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: 9bb41660-63ad-45a9-a3e6-8296b9a2eea9
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 301ee1f7-fda9-493d-98ed-bc30851ea248
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loja
+		dataType: string
+		lineageTag: 1777f97d-53ac-4979-97c1-87d68f421973
+		summarizeBy: none
+		sourceColumn: Loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column País
+		dataType: string
+		lineageTag: 2fcacdd4-1579-4df7-8c90-e20d6cdf15e6
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: País
+
+		annotation SummarizationSetBy = Automatic
+
+	column Local
+		dataType: string
+		lineageTag: 9432b32c-70f8-481d-8b81-638008ff34ca
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: Local
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dLoja = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(Dados), true, null),
+				    Store_Table = Source{[Item="dLoja",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Store_Table,{{"Loja ID", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

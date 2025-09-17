@@ -1,0 +1,37 @@
+/// Retornar a medida dos top n de uma coluna.
+function _topn = ```
+		(tops:int64, coluna:anyref, criterio: expr)=>
+				VAR __tops = 
+					TOPN(
+						tops,
+						ALLSELECTED(coluna),
+						criterio,
+						DESC
+					)
+				RETURN
+				    CALCULATE(
+						criterio,
+						KEEPFILTERS(__tops)
+					)
+		```
+	lineageTag: 7c0a1eab-28d9-4eb5-9b9c-bcc006e0ec45
+
+/// Retorna a média móvel de uma medida pelo intervalo de uma coluna.
+function _MediaMovel = ```
+		(
+				medida: expr, 
+				coluna: anyref, 
+				coluna_ord: anyref,
+				intervalo: int64
+			) =>
+				AVERAGEX(
+					WINDOW(
+						-intervalo, REL, 0, REL,
+						ALLSELECTED(coluna, coluna_ord),
+						ORDERBY(coluna, ASC)
+					),
+					medida
+				)
+		```
+	lineageTag: 92f18729-79f1-40ef-b0f9-573991ff2a55
+

@@ -1,0 +1,129 @@
+table Medidas
+	lineageTag: da3f8784-240d-4013-af2c-9be179cbb155
+
+	measure Receita =
+			
+			SUMX(
+			    'fVendas',
+			    'fVendas'[Quantidade] * 'fVendas'[Preço Unitário]
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: __Básicas
+		lineageTag: cb192806-6853-435d-b169-1a6eefab2bee
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Quantidade Vendida' = ```
+			SUM('fVendas'[Quantidade]) 
+			```
+		formatString: #,0
+		displayFolder: __Básicas
+		lineageTag: b1e8820f-abeb-4baf-b8ad-46ddde16f23a
+
+	measure 'Total de Pedidos' = ```
+			DISTINCTCOUNT('fVendas'[Pedido]) 
+			```
+		formatString: #,0
+		displayFolder: __Básicas
+		lineageTag: a8c9e7b8-f12a-435f-aa0f-c786397bc001
+
+	measure 'Custo dos Produtos Vendidos' = ```
+			
+			SUMX(
+			    'fVendas',
+			    'fVendas'[Quantidade] * 'fVendas'[Custo Unitário]
+			)
+			
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: __Básicas
+		lineageTag: 97279021-82d6-434a-a598-ecbcb2194ddc
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Lucro Bruto' = ```
+			[Receita] - [Custo dos Produtos Vendidos] 
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: __Básicas
+		lineageTag: f9dec8e3-bcfe-45d5-aaa0-f7559f536ebd
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Ticket Médio' = ```
+			DIVIDE([Receita], [Quantidade Vendida]) 
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: __Básicas
+		lineageTag: 2f1a4de7-6f60-4631-866a-0a34849763a6
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Margem Bruta' = ```
+			DIVIDE([Lucro Bruto], [Receita]) 
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: __Básicas
+		lineageTag: a104ef21-fc01-4d3a-8f41-bb79f4246f77
+
+	measure 'Inscreva-se no canal' = "https://youtube.com/@alisonpezzott"
+		displayFolder: Medidas com UDFs
+		lineageTag: 7f4b3881-3add-452e-be72-547414476470
+
+	measure 'Top N' = ```
+			
+			_topn(3, dCliente[Cliente ID], [Receita])  
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Medidas com UDFs
+		lineageTag: 3dae59b1-72b2-41f0-9d43-f0ed5e360436
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Top N Produto' = ```
+			
+			_topn(3, dProduto[Subcategoria], [Lucro Bruto]) 
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: Medidas com UDFs
+		lineageTag: 1599fe8e-229e-4fde-9cea-7cb859d3d5a7
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Média Móvel 15 dias Receita' = ```
+			
+			_MediaMovel([Receita], dCalendario[Data], dCalendario[Data], 3) 
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Medidas com UDFs
+		lineageTag: 1de8d150-3ef0-4a59-af74-d620f5077c33
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Média móvel 3 meses' = ```
+			
+			_MediaMovel([Receita], dCalendario[Mês], dCalendario[Mês ID], 12) 
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Medidas com UDFs
+		lineageTag: 60f9388c-c65d-467b-947d-41a8ad0f4c2a
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Value
+		isHidden
+		lineageTag: 30b6c75b-99a8-4ed5-b5b2-2361f1b037f8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ```
+				{"Inscreva-se: https://youtube.com/@alisonpezzott"} 
+				```
+
+	annotation PBI_Id = 68f85008bb1441e6b455e7dbe50716d1
+

@@ -1,0 +1,119 @@
+table fVendas
+	lineageTag: c0a4c177-4dea-41a1-a48c-5d15be0645ff
+
+	column Pedido
+		dataType: int64
+		formatString: 0
+		lineageTag: beb3043a-303a-459b-acc6-999dd7a5553d
+		summarizeBy: none
+		sourceColumn: Pedido
+
+		annotation SummarizationSetBy = User
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 5a272253-2ec9-4473-a5af-94460dd1dc40
+		summarizeBy: none
+		sourceColumn: Data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Loja ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e3829fd0-0a67-466b-8780-7b815f72ec81
+		summarizeBy: none
+		sourceColumn: Loja ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vendedor ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0dfc766d-9579-4ab2-92ba-377753717c57
+		summarizeBy: none
+		sourceColumn: Vendedor ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cliente ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b837d20c-9c9f-4a83-8717-93b142d6ad13
+		summarizeBy: none
+		sourceColumn: Cliente ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Produto ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d6365ba1-8c75-4a2b-bb85-436b4c62d313
+		summarizeBy: none
+		sourceColumn: Produto ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 801ce050-9c3f-41b4-be68-90f5af111256
+		summarizeBy: none
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = User
+
+	column 'Custo Unitário'
+		dataType: decimal
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1a2a2ec1-b103-4944-befb-2c2e1980dce3
+		summarizeBy: none
+		sourceColumn: Custo Unitário
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Preço Unitário'
+		dataType: decimal
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 04d5772c-017a-4f68-92bd-fab14b2b063a
+		summarizeBy: none
+		sourceColumn: Preço Unitário
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	partition fVendas = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(Dados), true, null),
+				    Sales_Table = Source{[Item="fVendas",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Sales_Table,{{"Pedido", Int64.Type}, {"Loja ID", Int64.Type}, {"Vendedor ID", Int64.Type}, {"Cliente ID", Int64.Type}, {"Produto ID", Int64.Type}, {"Quantidade", Int64.Type}, {"Preço Unitário", Currency.Type}, {"Custo Unitário", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,7 @@
+expression Dados = "C:\Users\aliso\OneDrive\Shared\dax-udf-demo-01\Dados.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=false]
+	lineageTag: 1385d6a7-9219-459b-9228-29e930d7c031
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

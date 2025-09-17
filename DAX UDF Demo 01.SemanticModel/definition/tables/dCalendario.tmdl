@@ -1,0 +1,85 @@
+table dCalendario
+	lineageTag: 7d59a69d-82b6-4f8f-91ad-dc08bf4756b6
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 078a2571-757a-4a45-89b8-20e90917b417
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 19d9f1ba-8413-450a-b429-bbd515cc3a9c
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = User
+
+	column Mês
+		dataType: string
+		lineageTag: f773bda3-aca6-427d-b531-3b39426e546a
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: 'Mês ID'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09484190-c93b-4ee1-b5e2-73ac96006077
+		summarizeBy: none
+		sourceColumn: Mês ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Dia da Semana'
+		dataType: string
+		lineageTag: 938cb1c9-043e-41d0-8a70-101d2863611b
+		summarizeBy: none
+		sourceColumn: Dia da Semana
+		sortByColumn: 'Dia da Semana ID'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4b0faded-b6dd-422e-8164-6e677a11c38c
+		summarizeBy: none
+		sourceColumn: Dia da Semana ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	partition dCalendario = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(Dados), true, null),
+				    Date_Table = Source{[Item="dCalendario",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Date_Table,{{"Ano", Int64.Type}, {"Mês ID", Int64.Type}, {"Dia da Semana ID", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

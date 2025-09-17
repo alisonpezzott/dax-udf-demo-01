@@ -1,0 +1,20 @@
+relationship AutoDetected_158278fe-2da7-4cb0-90ee-98b6d5959853
+	fromColumn: fVendas.'Cliente ID'
+	toColumn: dCliente.'Cliente ID'
+
+relationship AutoDetected_f897632e-0dda-46ff-a428-48bb43d8d7d5
+	fromColumn: fVendas.'Produto ID'
+	toColumn: dProduto.'Produto ID'
+
+relationship AutoDetected_a032b564-31c3-47a0-b32d-b4493707493e
+	fromColumn: fVendas.'Loja ID'
+	toColumn: dLoja.'Loja ID'
+
+relationship AutoDetected_08c3e303-66e2-437e-bd27-97972dd72911
+	fromColumn: fVendas.'Vendedor ID'
+	toColumn: dVendedor.'Vendedor ID'
+
+relationship a0cbafb2-fb68-25d4-2138-26c8d851d7bf
+	fromColumn: fVendas.Data
+	toColumn: dCalendario.Data
+

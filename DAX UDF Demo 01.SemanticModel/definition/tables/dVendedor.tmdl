@@ -1,0 +1,43 @@
+table dVendedor
+	lineageTag: 5c123fda-9c52-4af6-80c3-b2ab5edf9871
+
+	column 'Vendedor ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1644b5b2-2349-4b21-9b5c-1af71a0a926b
+		summarizeBy: none
+		sourceColumn: Vendedor ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendedor
+		dataType: string
+		lineageTag: 2a11f86c-faab-4777-9d92-87fe48a038df
+		summarizeBy: none
+		sourceColumn: Vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Foto
+		dataType: string
+		lineageTag: 12603169-c469-4be9-b74b-045df23d0cf4
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Foto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dVendedor = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(Dados), true, null),
+				    Salesperson_Table = Source{[Item="dVendedor",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Salesperson_Table,{{"Vendedor ID", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

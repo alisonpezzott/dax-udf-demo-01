@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "DAX UDF Demo 01"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cb342326-4b22-40b9-b218-c1267300d9d3"
+  }
+}

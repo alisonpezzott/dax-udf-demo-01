@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 131.66665649414063,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 318.12076335257547,
+            "y": 0
+          },
+          "nodeIndex": "dCliente",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 152
+        },
+        {
+          "location": {
+            "x": 620.73780759084934,
+            "y": 78.88379938749722
+          },
+          "nodeIndex": "dCalendario",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 5,
+            "y": 107.12126419020848
+          },
+          "nodeIndex": "dProduto",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 248
+        },
+        {
+          "location": {
+            "x": 297.04651188505494,
+            "y": 167.46014567385555
+          },
+          "nodeIndex": "fVendas",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 296
+        },
+        {
+          "location": {
+            "x": 559.73780759084923,
+            "y": 407.21148127273057
+          },
+          "nodeIndex": "dVendedor",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 152
+        },
+        {
+          "location": {
+            "x": 79.296354121012484,
+            "y": 396.76759877499444
+          },
+          "nodeIndex": "dLoja",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 224
+        },
+        {
+          "location": {
+            "x": 895.73780759084934,
+            "y": 0
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "da3f8784-240d-4013-af2c-9be179cbb155",
+          "size": {
+            "height": 297,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

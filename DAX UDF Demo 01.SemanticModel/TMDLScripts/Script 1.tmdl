@@ -1,0 +1,20 @@
+createOrReplace
+
+	/// Retornar a medida dos top n de uma coluna.
+	function _topn = ```
+			(tops:int64, coluna:anyref, criterio)=>
+					VAR __tops = 
+						TOPN(
+							tops,
+							ALLSELECTED(coluna),
+							criterio,
+							DESC
+						)
+					RETURN
+					    CALCULATE(
+							criterio,
+							KEEPFILTERS(coluna)
+						)
+			```
+		lineageTag: 7c0a1eab-28d9-4eb5-9b9c-bcc006e0ec45
+

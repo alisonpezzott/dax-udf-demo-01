@@ -1,0 +1,66 @@
+table dProduto
+	lineageTag: 51fe3e20-d476-452b-98e8-fa6bd8e519bb
+
+	column 'Produto ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4782d7e1-2680-4f4b-9fb3-bb05e69750ef
+		summarizeBy: none
+		sourceColumn: Produto ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 8769620d-e4f4-45d2-b123-4adb29eb8dd7
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tamanho
+		dataType: string
+		lineageTag: d67b81d1-c103-48ea-9d08-d4c1078aadaf
+		summarizeBy: none
+		sourceColumn: Tamanho
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cor
+		dataType: string
+		lineageTag: 738fcf33-c788-46dd-b813-1dbdc027dcbb
+		summarizeBy: none
+		sourceColumn: Cor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategoria
+		dataType: string
+		lineageTag: 8787ff34-3797-428d-ba27-d7ee943240d3
+		summarizeBy: none
+		sourceColumn: Subcategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: 03cedfa3-7593-46f5-86ae-e010d8a88c33
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dProduto = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(Dados), true, null),
+				    Product_Table = Source{[Item="dProduto",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Product_Table,{{"Produto ID", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
